@@ -17,6 +17,11 @@ use libtea_gpg_wallet::{
 use std::time::Duration;
 
 #[tokio::main]
+#[allow(deprecated)]
+// rustls 0.23.48 deprecates `ring::default_provider` for lacking post-quantum
+// support. ring is a deliberate choice here (no aws-lc C build; reqwest uses
+// rustls-no-provider); swapping providers is a build/dependency decision, not
+// a drop-in. Revisit if/when PQ is needed.
 async fn main() -> Result<()> {
     // rustls + ring only (no aws-lc C build). reqwest is built with
     // rustls-no-provider; install ring process-wide before any TLS call.
